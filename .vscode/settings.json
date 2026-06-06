@@ -1,14 +1,27 @@
 {
   "[vue]": {
     "editor.tabSize": 2,
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescript]": {
     "editor.tabSize": 2,
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "[json]": {
+  "[javascript]": {
     "editor.tabSize": 2,
-    "editor.formatOnSave": true
-  }
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // Use Prettier as the default formatter
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // Format files on save
+  "editor.formatOnSave": true,
+
+  // Prettier settings
+  "prettier.semi": true, // Always add semicolons
+  "prettier.singleQuote": true, // Optional: use single quotes
+  "prettier.trailingComma": "es5" // Optional: trailing commas where valid
 }

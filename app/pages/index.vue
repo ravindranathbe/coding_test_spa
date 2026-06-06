@@ -1,3 +1,12 @@
+<script setup lang="ts">
+definePageMeta({
+  layout: 'home',
+  middleware: ['auth'],
+});
+</script>
+
 <template>
-  <v-btn color="primary">Button</v-btn>
+  <div>
+    <h1>Home</h1>
+  </div>
 </template>
