@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useSnackbarStore } from '~/stores/snackbar';
 const snackbar = useSnackbarStore();
-const modelValue = computed(() => snackbar.snackbar.show);
 </script>
 
 <template>
@@ -9,10 +8,11 @@ const modelValue = computed(() => snackbar.snackbar.show);
     :color="snackbar.snackbar.color"
     variant="tonal"
     contained
-    v-model="modelValue"
+    v-model="snackbar.snackbar.show"
     :timeout="snackbar.snackbar.timeout"
     location="bottom center"
     class="mb-16"
+    style="position: fixed !important"
   >
     {{ snackbar.snackbar.message }}
     <template #actions>

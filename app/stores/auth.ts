@@ -4,12 +4,15 @@ import _ from 'lodash';
 
 export const useAuthStore = defineStore('auth', () => {
   const token = useCookie<string | null>('token');
-  const user = useState<User | null>('user', () => null);
+  const user = ref<User | null>(null);
 
   const isAuthenticated = computed(() => !!token.value);
 
-  // const getUserName = computed(() => _.get(user.value, 'user.name', 'Guest'));
   const getUserName = computed(() => user.value?.name ?? 'Guest');
+
+  const setUser = (responseUser: User) => {
+    user.value = responseUser;
+  };
 
   const login = async (email: string, password: string) => {
     const api = useApi();
@@ -52,5 +55,6 @@ export const useAuthStore = defineStore('auth', () => {
     getUserName,
     login,
     logout,
+    setUser,
   };
 });
