@@ -1,12 +1,31 @@
 <script lang="ts" setup>
+const userStore = useUserStore();
+const projectStore = useProjectStore();
 definePageMeta({
   layout: 'home',
   middleware: ['auth'],
+});
+
+onMounted(async () => {
+  await Promise.all([
+    userStore.fetchUsers({
+      'filter[role]': 'Employee',
+      paginate: false,
+    }),
+    projectStore.fetchProjects({
+      paginate: false,
+    }),
+  ]);
 });
 </script>
 
 <template>
   <div>
-    <h1>Tasks</h1>
+    <div class="d-flex justify-space-between align-center mb-4">
+      <h1>Tasks</h1>
+      <TasksForm />
+    </div>
+
+    <TasksDataTable />
   </div>
 </template>

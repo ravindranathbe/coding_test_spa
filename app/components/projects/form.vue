@@ -74,8 +74,6 @@ const submitForm = handleSubmit(async () => {
 
 const showPopupForm = () => {
   showCreateProjectDialog.value = true;
-
-  snackbar.showSnackbar('Successfully opened popup form', 'success');
 };
 </script>
 
