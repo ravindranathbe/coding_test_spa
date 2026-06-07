@@ -3,6 +3,7 @@ import { useForm, useField, Form, Field } from 'vee-validate';
 import * as yup from 'yup';
 import { TASK_STATUS, TASK_PRIORITY } from '~/constants/task';
 import { useSnackbarStore } from '~/stores/snackbar';
+import { decimalHoursToTime } from '~/utils/time';
 
 const userStore = useUserStore();
 const taskStore = useTaskStore();
@@ -54,10 +55,10 @@ const submitForm = handleSubmit(async () => {
       priority: priority.value,
       status: status.value,
       deadline: deadline.value,
-      estimated_hours: estimated_hours.value,
+      estimated_hours: decimalHoursToTime(estimated_hours.value),
       assigned_employee_id: assigned_employee_id.value,
       assigned_project_id: assigned_project_id.value,
-      include: 'assignedEmployee,assignedProject',
+      include: 'project,employee,createdBy',
     });
 
     snackbar.showSnackbar('Task created successfully');

@@ -14,3 +14,13 @@ export const formatEstimatedHours = (time: string) => {
 
   return `${Math.floor(d.asHours())}h ${d.minutes()}m`;
 };
+
+export function decimalHoursToTime(hours: number): string {
+  const wholeHours = Math.floor(hours);
+  const minutes = Math.round((hours - wholeHours) * 60);
+
+  const hh = String(wholeHours).padStart(2, '0');
+  const mm = String(minutes).padStart(2, '0');
+
+  return `${hh}:${mm}:00`;
+}
