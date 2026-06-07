@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import _ from 'lodash';
+const authStore = useAuthStore();
+
 definePageMeta({
   layout: 'home',
   middleware: ['auth'],

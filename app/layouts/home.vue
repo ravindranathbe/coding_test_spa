@@ -18,6 +18,9 @@ const logout = async () => {
     <v-app-bar app color="primary">
       <v-toolbar-title>Coding Test</v-toolbar-title>
       <v-spacer />
+
+      <v-btn text>{{ authStore.getUserName }}</v-btn>
+
       <v-btn text @click="logout">Logout</v-btn>
     </v-app-bar>
     <v-main>
