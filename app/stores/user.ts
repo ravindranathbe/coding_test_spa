@@ -22,9 +22,25 @@ export const useUserStore = defineStore('user', () => {
     }
   };
 
+  const createUser = async (params = {}) => {
+    const api = useApi();
+    try {
+      const response: {
+        data: User;
+      } = await api('/users', {
+        method: 'POST',
+        body: params,
+      });
+      users.value.unshift(response.data);
+    } catch (error) {
+      throw error;
+    }
+  };
+
   return {
     users,
     fetchUsers,
     userPaginationMeta,
+    createUser,
   };
 });

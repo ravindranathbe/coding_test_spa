@@ -7,6 +7,11 @@ definePageMeta({
 
 <template>
   <div>
-    <h1>Users</h1>
+    <div class="d-flex justify-space-between align-center mb-4">
+      <h1>Users</h1>
+      <UsersForm />
+    </div>
+
+    <UsersDataTable />
   </div>
 </template>
