@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { canCreateTasks } from '~/utils/permission';
+
 const userStore = useUserStore();
 const projectStore = useProjectStore();
 definePageMeta({
@@ -23,7 +25,7 @@ onMounted(async () => {
   <div>
     <div class="d-flex justify-space-between align-center mb-4">
       <h1>Tasks</h1>
-      <TasksForm />
+      <TasksForm v-if="canCreateTasks()" />
     </div>
 
     <TasksDataTable />

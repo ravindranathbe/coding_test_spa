@@ -19,7 +19,7 @@ onMounted(async () => {
   <div>
     <div class="d-flex justify-space-between align-center mb-4">
       <h1>Projects</h1>
-      <ProjectsForm v-if="canCreateProjects" />
+      <ProjectsForm v-if="canCreateProjects()" />
     </div>
 
     <ProjectsDataTable />
