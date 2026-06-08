@@ -94,6 +94,29 @@ Start the application locally on `http://localhost:3000`:
 npm run dev
 ```
 
+### 🚀 Credentials to check pages
+
+#### Admin:
+
+Email: admin@example.com
+
+Password: 123456
+
+
+#### Project manager:
+
+Email: pm1@example.com
+
+Password: 123456
+
+
+#### Employee:
+
+Email: emp1@example.com
+
+Password: 123456
+
+
 ### 🏗️ Building for Production
 
 Compile and build the application:
