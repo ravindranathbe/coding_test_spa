@@ -7,6 +7,7 @@ export interface Project {
   start_date: string;
   end_date: string;
   status: string;
+  assigned_project_manager_id: number;
   project_manager: User;
   created_at: string;
   updated_at: string;

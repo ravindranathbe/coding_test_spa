@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { showProjects, showTasks, showUsers } from '~/utils/navBar';
 const authStore = useAuthStore();
 const snackbar = useSnackbarStore();
 
@@ -31,10 +32,33 @@ onMounted(() => {
 
     <v-navigation-drawer v-if="mounted">
       <v-list nav>
-        <v-list-item title="Dashboard" link to="/"></v-list-item>
-        <v-list-item title="Projects" link to="/projects"></v-list-item>
-        <v-list-item title="Tasks" link to="/tasks"></v-list-item>
-        <v-list-item title="Users" link to="/users"></v-list-item>
+        <v-list-item
+          prepend-icon="mdi-view-dashboard"
+          title="Dashboard"
+          link
+          to="/"
+        ></v-list-item>
+        <v-list-item
+          v-if="showProjects"
+          prepend-icon="mdi-folder"
+          title="Projects"
+          link
+          to="/projects"
+        ></v-list-item>
+        <v-list-item
+          v-if="showTasks"
+          prepend-icon="mdi-clipboard"
+          title="Tasks"
+          link
+          to="/tasks"
+        ></v-list-item>
+        <v-list-item
+          v-if="showUsers"
+          prepend-icon="mdi-account-multiple"
+          title="Users"
+          link
+          to="/users"
+        ></v-list-item>
       </v-list>
     </v-navigation-drawer>
 

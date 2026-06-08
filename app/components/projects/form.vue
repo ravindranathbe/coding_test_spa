@@ -8,15 +8,26 @@ const userStore = useUserStore();
 const projectStore = useProjectStore();
 const snackbar = useSnackbarStore();
 
-const schema = yup.object({
+type SchemaObject = {
+  name: any;
+  assigned_project_manager_id?: any;
+  start_date: any;
+  end_date: any;
+  status: any;
+};
+
+const schemaObject: SchemaObject = {
   name: yup.string().required('Name is required'),
+  assigned_project_manager_id: yup.number().nullable(),
   start_date: yup.date().required('Start date is required'),
   end_date: yup
     .date()
     .required('End date is required')
     .min(yup.ref('start_date'), 'End date must be after start date'),
   status: yup.string().required('Status is required'),
-});
+};
+
+const schema = yup.object(schemaObject);
 
 const showCreateProjectDialog = ref(false);
 const loading = ref(false);

@@ -8,6 +8,20 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isAuthenticated = computed(() => !!token.value);
 
+  const isAdmin = computed(() => {
+    return user.value?.roles.includes('Admin');
+  });
+
+  const isProjectManager = computed(() => {
+    return user.value?.roles.includes('Project Manager');
+  });
+
+  const isEmployee = computed(() => {
+    return user.value?.roles.includes('Employee');
+  });
+
+  const userPermissions = computed(() => user.value?.permissions ?? []);
+
   const getUserName = computed(() => user.value?.name ?? 'Guest');
 
   const setUser = (responseUser: User) => {
@@ -56,5 +70,9 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     logout,
     setUser,
+    isAdmin,
+    isProjectManager,
+    isEmployee,
+    userPermissions,
   };
 });

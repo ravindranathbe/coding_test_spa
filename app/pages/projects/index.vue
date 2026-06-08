@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { canCreateProjects } from '~/utils/permission';
+
 const userStore = useUserStore();
 definePageMeta({
   layout: 'home',
@@ -17,7 +19,7 @@ onMounted(async () => {
   <div>
     <div class="d-flex justify-space-between align-center mb-4">
       <h1>Projects</h1>
-      <ProjectsForm />
+      <ProjectsForm v-if="canCreateProjects" />
     </div>
 
     <ProjectsDataTable />

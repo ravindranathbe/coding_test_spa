@@ -3,7 +3,7 @@ export interface User {
   name: string;
   email: string;
   roles: string[];
-  permission: string[];
+  permissions: string[];
 }
 
 export interface UserPaginationMeta {

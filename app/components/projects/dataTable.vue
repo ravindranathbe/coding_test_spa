@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import dayjs from 'dayjs';
+const authStore = useAuthStore();
 const projectStore = useProjectStore();
 
 const headers = [
@@ -18,12 +19,18 @@ const handlePageChange = async (options: any) => {
     include: 'projectManager',
     page: options.page,
     per_page: options.itemsPerPage,
+    ...(authStore.isProjectManager && {
+      'filter[assigned_project_manager_id]': authStore.user?.id,
+    }),
   });
 };
 
 onMounted(async () => {
   await projectStore.fetchProjects({
     include: 'projectManager',
+    ...(authStore.isProjectManager && {
+      'filter[assigned_project_manager_id]': authStore.user?.id,
+    }),
   });
 });
 </script>
